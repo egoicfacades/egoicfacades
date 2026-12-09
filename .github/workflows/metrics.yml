@@ -1,0 +1,75 @@
+name: Metrics card
+
+# Extra lowlighter/metrics card shown below the local live cards. Without a
+# METRICS_TOKEN secret it falls back to the repository GITHUB_TOKEN, which only
+# sees public data plus this profile repository, and that repository is skipped.
+# Private and organization repositories are included only when METRICS_TOKEN
+# is supplied, and only as aggregate languages and calendar data.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics-card
+  cancel-in-progress: true
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: assets/metrics.svg
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          # Render only; the commit below is made as the profile owner.
+          output_action: none
+          user: egoicfacades
+          template: classic
+          base: ''
+          config_timezone: UTC
+          # With the PAT, private and organization repositories feed the
+          # aggregate languages and calendar. Nothing in this template lists
+          # repository or organization names; keep repo-listing plugins off.
+          repositories_affiliations: ${{ secrets.METRICS_TOKEN != '' && 'owner, organization_member' || 'owner' }}
+          repositories_skipped: egoicfacades/egoicfacades
+          # Languages need owned repositories the token can read; without
+          # METRICS_TOKEN there are none, so the section stays off.
+          plugin_languages: ${{ secrets.METRICS_TOKEN != '' && 'yes' || 'no' }}
+          plugin_languages_limit: 6
+          plugin_languages_details: percentage
+          plugin_languages_colors: '0:#ffffff, 1:#d4d4d4, 2:#a3a3a3, 3:#8a8a8a, 4:#525252, 5:#404040'
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+          extras_css: |
+            :root { background: #050505; border-radius: 12px; color: #8a8a8a; }
+            h2, h3 { color: #e5e5e5; }
+            h2 svg, h3 svg, .field svg { fill: #8a8a8a; }
+            [fill="#ebedf0"] { fill: #1a1a1a; }
+            [fill="#9be9a8"] { fill: #525252; }
+            [fill="#40c463"] { fill: #8a8a8a; }
+            [fill="#30a14e"] { fill: #d4d4d4; }
+            [fill="#216e39"] { fill: #ffffff; }
+
+      # output_action none writes the render to /metrics_renders on the
+      # runner, outside the workspace, so copy it in before committing.
+      - name: Commit if the card changed
+        run: |
+          sudo cp /metrics_renders/assets/metrics.svg assets/metrics.svg
+          sudo chown "$(id -u):$(id -g)" assets/metrics.svg
+          git config user.name  'egoic'
+          git config user.email '354016315+egoicfacades@users.noreply.github.com'
+          git add assets/metrics.svg
+          if git diff --staged --quiet; then
+            echo 'No change today.'
+          else
+            git commit -m 'Refresh metrics card'
+            git pull --rebase
+            git push
+          fi
