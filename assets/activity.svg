@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" fill="none" role="img" aria-label="Monthly contributions over the last 12 months; busiest month 2026-12 with 455">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" fill="none" role="img" aria-label="Monthly contributions over the last 12 months; busiest month 2026-12 with 464">
   <rect x="0.5" y="0.5" width="1199" height="289" rx="12" fill="#050505" stroke="#262626"/>
     <text x="42" y="54" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="2.4" fill="#FFFFFF">MONTHLY CONTRIBUTIONS</text>
-    <text x="1150" y="54" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="1.6" fill="#8A8A8A">PEAK DEC 2026 &#183; 455</text>
+    <text x="1150" y="54" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="1.6" fill="#8A8A8A">PEAK DEC 2026 &#183; 464</text>
     <line x1="34" y1="220" x2="1166" y2="220" stroke="#262626" stroke-width="1"/>
     <rect x="73" y="217" width="64" height="3" rx="1.5" fill="#111111"/>
     <text x="105" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#6B6B6B">JAN</text>
@@ -24,10 +24,10 @@
     <text x="825" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#6B6B6B">SEP</text>
     <rect x="883" y="217" width="64" height="3" rx="1.5" fill="#111111"/>
     <text x="915" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#6B6B6B">OCT</text>
-    <rect x="973" y="113" width="64" height="107" rx="4" fill="#FFFFFF"/>
-    <text x="1005" y="101" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#FFFFFF">407</text>
+    <rect x="973" y="115" width="64" height="105" rx="4" fill="#FFFFFF"/>
+    <text x="1005" y="103" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#FFFFFF">407</text>
     <text x="1005" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#8A8A8A">NOV</text>
     <rect x="1063" y="100" width="64" height="120" rx="4" fill="#FFFFFF"/>
-    <text x="1095" y="88" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#FFFFFF">455</text>
+    <text x="1095" y="88" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#FFFFFF">464</text>
     <text x="1095" y="248" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1" fill="#8A8A8A">DEC</text>
 </svg>
